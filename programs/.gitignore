@@ -1,0 +1,5 @@
+build/
+results/
+repeat/parts/
+repeat/own_lists.pickle
+__pycache__/

@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ss}{S^{\sharp}}
+\newcommand{\Rs}{R^{\sharp}}
+\newcommand{\MM}{M_{27}}
+
+\title{Eight Colours Are Not Enough: The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``Eight Colours Are Not Enough: The Johnson Graph $J(10,4)$ Has Chromatic Number 9''. The paper has the history, the credits and an outline. This document can be read without it.
+
+The \emph{Johnson graph} $J(n,w)$ has the $w$-element subsets of an $n$-element set as vertices, and two of them are adjacent when they share $w-1$ elements.
+
+\begin{theorem}\label{thm:main}
+$\chi(J(10,4))=9$.
+\end{theorem}
+
+If we fix one element and look only at the subsets that contain it, we see a copy of $J(n-1,w-1)$ inside $J(n,w)$. So $J(10,4)$ sits inside $J(11,5)$, and $J(11,5)$ inside $J(12,6)$. Both larger graphs have colourings with nine colours~\cite{BE,files}.
+
+\begin{corollary}
+$\chi(J(11,5))=\chi(J(12,6))=9$.
+\end{corollary}
+
+\paragraph{How the proof goes.} Suppose there is a colouring with eight colours. Among all of them we take one whose colour classes are as unequal as possible, in the sense that the sum of the squares of their sizes is largest. In such a colouring no vertex can be moved to a class of the same or larger size, and this makes the large classes very rigid (Section~\ref{sec:best}). A class has at most 30 vertices, and a largest class turns out to have exactly 27 or exactly 30. Up to symmetry there is one possibility in each case. Then we look at the second largest class, for which again only a short list is left (Figure~\ref{fig:tree}). For each pair of classes on these lists, a formula of propositional logic says that the two extend to a colouring with eight colours whose other classes are not larger than the second one, and a SAT solver shows that none of the formulas can be satisfied.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={align=center,font=\small},box/.style={draw=black!70,rounded corners=2pt,inner sep=4pt,fill=black!4},end/.style={draw=black!70,rounded corners=2pt,inner sep=4pt,fill=black!16},>=stealth]
+ \node[box] (r) at (0,0) {eight colours, sizes as unequal as possible};
+ \node[box] (a) at (-4.6,-1.45) {largest class has 27\\ (one packing)};
+ \node[box] (b) at (2.4,-1.45) {largest class has 30\\ (one packing)};
+ \node[end] (a1) at (-4.6,-3.6) {another class\\ has 27\\[2pt] \textbf{540}};
+ \node[end] (b1) at (-1.75,-3.6) {second has 26\\ \phantom{x}\\[2pt] \textbf{93}};
+ \node[end] (b2) at (.85,-3.6) {second has 27\\ \phantom{x}\\[2pt] \textbf{23}};
+ \node[end] (b3) at (3.45,-3.6) {second has 28\\ \phantom{x}\\[2pt] \textbf{1}};
+ \node[end] (b4) at (6.2,-3.6) {second has 30\\ (one pair)\\[2pt] \textbf{11,520}};
+ \draw[->] (r)--(a);\draw[->] (r)--(b);\draw[->] (a)--(a1);
+ \foreach \x in {b1,b2,b3,b4} \draw[->] (b)--(\x);
+\end{tikzpicture}
+\caption{The cases of the proof, with the number of formulas for each. Seven more formulas prove that the lists of possible large classes are complete.}
+\label{fig:tree}
+\end{figure}
+
+
+
+\section{Packings and their leaves}
+
+The points are $0,1,\dots,9$. A \emph{block} is a set of four points, a \emph{triple} a set of three; there are 210 blocks and 120 triples, and we write 0123 for $\{0,1,2,3\}$. Two blocks are \emph{adjacent} when they share exactly three points. A \emph{packing} is a set of pairwise non-adjacent blocks, so the classes of a proper colouring are packings. A packing \emph{covers} the triples contained in its blocks, and its \emph{leave} is the set of the triples it does not cover. A block outside a packing $P$ is \emph{addable} to $P$ if $P$ stays a packing when the block is added, and $P$ is \emph{maximal} if no block is addable.
+
+The \emph{star} of a triple $T$ is the set of the seven blocks that contain $T$. They share $T$ and so are pairwise adjacent. A permutation of the points acts on blocks, packings and colourings and preserves all these notions. We call what it makes of a packing an \emph{image} of the packing, and write $\Aut(P)$ for the group of permutations that map $P$ to itself. A colouring with eight colours may leave a colour unused.
+
+\begin{lemma}\label{lem:size}
+A packing $P$ covers exactly $4|P|$ triples. Hence $|P|\le30$, and if $|P|=30$, every triple lies in exactly one block of $P$.
+\end{lemma}
+\begin{proof}
+A block contains four triples, and two blocks with a common triple are adjacent. So the blocks of $P$ cover disjoint sets of triples, and $4|P|\le120$.
+\end{proof}
+
+A packing with 30 blocks is a \emph{Steiner quadruple system}; we write \emph{SQS}.
+
+\begin{lemma}\label{lem:miss}
+In a proper colouring with eight colours each triple lies in the leave of exactly one class.
+\end{lemma}
+\begin{proof}
+The seven blocks of the star of $T$ have seven different colours. Exactly one colour is missing, and $T$ is in the leave of a class exactly when its colour is the missing one.
+\end{proof}
+
+\begin{lemma}\label{lem:parity}
+Let $P$ be a packing and $x,y$ two points. The number of triples $\{x,y,z\}$ in the leave of $P$ is even.
+\end{lemma}
+\begin{proof}
+There are eight triples $\{x,y,z\}$. A block $\{x,y,a,b\}$ of $P$ covers two of them, and different blocks cover different ones.
+\end{proof}
+
+\section{The most unequal colouring}\label{sec:best}
+
+Suppose that proper colourings with eight colours exist. There are finitely many. Fix one for which $\sum|C|^2$, taken over the eight classes $C$, is as large as possible.
+
+\begin{lemma}\label{lem:move}
+If a block $B$ of the class $D$ is addable to another class $C$, then $|C|<|D|$.
+\end{lemma}
+\begin{proof}
+Move $B$ from $D$ to $C$. The colouring stays proper, and the sum changes by
+\[(|C|+1)^2+(|D|-1)^2-|C|^2-|D|^2=2(|C|-|D|)+2 .\]
+By our choice this is at most 0.
+\end{proof}
+
+\begin{lemma}\label{lem:largest}
+Every class of largest size is a maximal packing, and the largest size is at least 27.
+\end{lemma}
+\begin{proof}
+A block that is addable to $C$ lies in another class $D$, and then $|C|<|D|$ by Lemma~\ref{lem:move}. This is impossible if $|C|$ is the largest size. Eight classes with at most 26 blocks have at most 208 blocks together, fewer than 210.
+\end{proof}
+
+Permuting the points or renaming the colours does not change the sizes of the classes. The result is again a colouring with the largest possible sum, so the two lemmas remain valid for it.
+
+\section{Large packings}\label{sec:facts}
+
+The proof uses two particular packings with 30 and with 27 blocks:
+\begin{quote}\small\ttfamily
+$S$:\ 0123 0149 0158 0167 0248 0256 0279 0346 0359 0378 0457 0689 1245 1269 1278
+1347 1356 1389 1468 1579 2349 2357 2368 2467 2589 3458 3679 4569 4789 5678
+
+\smallskip
+$\MM$:\ 0123 0167 0189 0259 0268 0348 0369 0456 0479 0578 1258 1279 1349 1378
+1457 1468 1569 2345 2389 2469 2478 2567 3467 3568 3579 4589 6789
+\end{quote}
+$S$ is an SQS and $\MM$ is a maximal packing.
+
+\begin{proposition}[computer]\label{prop:facts}
+\begin{enumerate}
+\item[\textup{(A)}] Every SQS is an image of $S$. There are $2520$ of them, and $|\Aut(S)|=1440$.
+\item[\textup{(B)}] Two SQS never have exactly one or exactly three blocks in common.
+\item[\textup{(C)}] No maximal packing has $28$ or $29$ blocks.
+\item[\textup{(D)}] Every maximal packing with $27$ blocks is an image of $\MM$.
+\item[\textup{(E)}] There is a list of $93$ packings with the following property. Let $P$ be a packing with $26$ blocks, none of them in $S$, such that every block addable to $P$ is in $S$. Then $P$ is an image of a packing on the list under a permutation in $\Aut(S)$.
+\end{enumerate}
+\end{proposition}
+
+Each statement is turned into a formula that says that there is an exception. It has one variable $x_B$ for each block $B$, with the meaning ``$B\in P$''. Clauses say that adjacent blocks are not both in $P$ and that $P$ has the size in question. Maximality means that each block is in $P$ or adjacent to a block of $P$. To exclude a known packing $Q$ one adds the clause ``some block of $Q$ is not in $P$''. For (A) the $2520$ images of $S$ are excluded, for (D) the $453{,}600$ images of $\MM$, and for (E) the $111{,}060$ images of the 93 packings under $\Aut(S)$; in (D) we may also assume $0124\in P$, because some permutation moves a block of $P$ there. In (E) only the $180$ blocks outside $S$ get variables, and only for them is it required that they are not addable. For (B) one of the two systems may be taken to be $S$, by~(A). Statements (A) and (B) were also obtained without formulas, by an exhaustive listing. The first is classical, and the second is usually credited to Kramer and Mesner~\cite{KM}, whose paper was not accessible to us. We include both so that the proof does not depend on other sources.
+
+\section{A formula for the rest of a colouring}\label{sec:formula}
+
+Let $A$ and $B$ be packings without a common block that both cover the triple 012, and let $u$ be a number, $0<u<210$. The formula $F(A,B,u)$ speaks about a colouring with the colours $0,\dots,7$. It has a variable $c(q,i)$, ``block $q$ has colour $i$'', and a variable $m(T,i)$, ``colour $i$ is missing from the star of the triple $T$''. Its clauses say the following.
+\begin{enumerate}
+\item[(F1)] Every block has a colour, and adjacent blocks have no colour in common.
+\item[(F2)] $m(T,i)$ is true exactly when no block of the star of $T$ has colour $i$.
+\item[(F3)] For each triple exactly one colour is missing.
+\item[(F4)] For each colour $i$ and each pair $x,y$, an even number of the variables $m(\{x,y,z\},i)$ are true.
+\item[(F5)] Each of the colours $0,\dots,5$ is given to at most $u$ blocks.
+\item[(F6)] The blocks of $A$ have colour 7 and the blocks of $B$ have colour 6.
+\item[(F7)] The five blocks of the star of 012 that are neither in $A$ nor in $B$ have the colours $0,1,2,3,4$ in lexicographic order.
+\end{enumerate}
+We write $F(A,B)$ for the formula without (F5). By Lemmas~\ref{lem:miss} and~\ref{lem:parity}, (F3) and (F4) hold for every colouring; they are there to help the solver. ``Exactly one'', ``at most $u$'' and ``even'' are expressed with further variables $r(i,j)$ that count from left to right, as in~\cite{Sinz}, or keep track of the parity. For the proof only one direction matters: whenever the condition holds, the further variables have suitable values. This is so, because $r(i,j)$ can be given the value of ``at least $j$ of the first $i$ statements are true'', and with these values every clause of the counter is a true statement about counting. The same goes for the parity, and for the sizes in the formulas of Section~\ref{sec:facts}, where ``exactly'' needs some further clauses of the same kind. All clauses are written out in the repository named in Section~\ref{sec:programs}.
+
+\begin{lemma}\label{lem:formula}
+Let $A$ and $B$ be two classes of a proper colouring with eight colours that both cover some triple $T_0$, and let the other six classes have at most $u$ blocks. If $\rho$ is a permutation of the points that maps $T_0$ to $012$, then $F(\rho A,\rho B,u)$ is satisfiable.
+\end{lemma}
+\begin{proof}
+Apply $\rho$ to the colouring, and give $\rho A$ the colour 7 and $\rho B$ the colour 6. The star of 012 has exactly one block in $\rho A$, because $\rho A$ covers 012 and blocks of a star are adjacent. The same is true for $\rho B$. The other five blocks of the star have five different colours among $0,\dots,5$. Rename these six colours so that the five blocks get $0,1,2,3,4$ in lexicographic order. Nothing else is affected, since the bound $u$ is the same for all six. Now read off the values of all $c(q,i)$ and $m(T,i)$. Without a bound on the sizes the same argument gives a solution of $F(\rho A,\rho B)$.
+\end{proof}
+
+\section{The case that no class has 30 blocks}\label{sec:II}
+
+By Lemma~\ref{lem:largest} a largest class of our colouring is maximal and has at least 27 blocks. By Lemma~\ref{lem:size} and statement~(C) it has 27 or 30. In this section let 27 be the largest size.
+
+Since $27+7\cdot26=209<210$, at least two classes have 27 blocks. Both are maximal, so both are images of $\MM$ by (D). By Lemma~\ref{lem:miss} their leaves are disjoint. We may assume that the first one is $\MM$ itself. The second is then an image of $\MM$ that has neither a block nor a triple of the leave in common with $\MM$. There are $8080$ such images. We regard two such images $C$ and $D$ as equivalent if some permutation maps the pair $\{\MM,C\}$ to the pair $\{\MM,D\}$; it may map $C$ to $\MM$. There are $540$ classes. This is an enumeration by computer.
+
+Each of the two classes covers 108 of the 120 triples, so there is a triple covered by both. By Lemma~\ref{lem:formula} one of $540$ formulas $F(\rho\MM,\rho C,27)$ is satisfiable, where $C$ runs through one image from each class and $\rho$ is, for each of them, a fixed permutation that maps a triple covered by both to 012. All $540$ are unsatisfiable. So this case is impossible.
+
+\section{The case that some class has 30 blocks}\label{sec:I}
+
+Now let some class be an SQS. By (A) we may assume that it is $S$. The other seven classes contain the remaining $180$ blocks. Let $P$ be a largest of these seven and $s=|P|$. Then $s\ge26$, because $7\cdot25=175$.
+
+\begin{lemma}\label{lem:addable}
+Every block addable to $P$ is in $S$.
+\end{lemma}
+\begin{proof}
+Otherwise such a block lies in one of the other six classes, $C$ say. Then $|C|\le|P|$ by the choice of $P$, and $|P|<|C|$ by Lemma~\ref{lem:move}.
+\end{proof}
+
+\begin{lemma}\label{lem:deriv}
+If $P$ is not maximal and $s\ge27$, then $s\le29$ and $P=S'\setminus S$ for an SQS $S'$ that has exactly $30-s$ blocks in common with $S$.
+\end{lemma}
+\begin{proof}
+A packing with 30 blocks is maximal, so $s\le29$. Add an addable block to $P$. As long as the result has 28 or 29 blocks, it is not maximal by (C), and we can add another block. So we arrive at an SQS $S'\supset P$. Each of the $30-s$ blocks of $S'\setminus P$ is addable to $P$ and therefore in $S$, by Lemma~\ref{lem:addable}. No block of $P$ is in $S$. Hence $S\cap S'=S'\setminus P$.
+\end{proof}
+
+\begin{proposition}\label{prop:second}
+Up to a permutation in $\Aut(S)$, the class $P$ is one of the following:
+\begin{enumerate}
+\item[\textup{(i)}] one particular SQS that has no block in common with $S$;
+\item[\textup{(ii)}] one particular packing with $28$ blocks, namely $S'\setminus S$ for an SQS $S'$ with $|S\cap S'|=2$;
+\item[\textup{(iii)}] one of $23$ images of $\MM$;
+\item[\textup{(iv)}] one of the $93$ packings in statement \textup{(E)}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Size 30.} There are 144 SQS without a common block with $S$, and $\Aut(S)$ permutes them transitively.
+
+\emph{Size 29.} $P$ is not maximal by (C). So by Lemma~\ref{lem:deriv} there is an SQS that shares exactly one block with $S$, which contradicts (B).
+
+\emph{Size 28.} Again $P$ is not maximal, and $P=S'\setminus S$ with $|S\cap S'|=2$. There are 720 such sets, and $\Aut(S)$ permutes them transitively.
+
+\emph{Size 27.} If $P$ is not maximal, there is an SQS that shares exactly three blocks with $S$, which contradicts (B). So $P$ is maximal and an image of $\MM$ by (D). Exactly $24{,}480$ images of $\MM$ have no block in $S$, and they form 23 orbits under $\Aut(S)$.
+
+\emph{Size 26.} By Lemma~\ref{lem:addable}, $P$ satisfies the hypothesis of (E).
+
+The numbers in this proof come from an enumeration by computer.
+\end{proof}
+
+Apply the permutation of Proposition~\ref{prop:second} to the colouring. Then $S$ is still a class and $P$ is on the list. All other classes have at most $s$ blocks, and $S$ covers every triple. So by Lemma~\ref{lem:formula} the formula $F(\rho S,\rho P,s)$ is satisfiable, where $\rho$ is a permutation, fixed for each $P$ on the list, that maps a triple covered by $P$ to 012. In the cases (ii), (iii) and (iv) these are $1+23+93=117$ formulas. All are unsatisfiable. What remains is case~(i).
+
+\section{Two disjoint Steiner systems}\label{sec:cubes}
+
+By case (i) we may assume that two classes are
+\begin{quote}\small\ttfamily
+$\Ss$:\ 0123 0145 0167 0189 0246 0258 0279 0349 0357 0368 0478 0569 1247 1259 1268
+1348 1356 1379 1469 1578 2345 2369 2378 2489 2567 3467 3589 4568 4579 6789
+
+\smallskip
+$\Rs$:\ 0124 0135 0168 0179 0236 0259 0278 0347 0389 0458 0469 0567 1239 1258 1267
+1346 1378 1457 1489 1569 2348 2357 2456 2479 2689 3459 3568 3679 4678 5789
+\end{quote}
+because these are two disjoint SQS, and by (A) and the first step in the proof of Proposition~\ref{prop:second} every pair of disjoint SQS can be moved to this one. Both cover the triple 012, so $G=F(\Rs,\Ss)$ is satisfiable by Lemma~\ref{lem:formula}. We split this formula by hand.
+
+\begin{lemma}\label{lem:cubes}
+There are exactly $11{,}520$ ways to colour the seven blocks
+\[0345,\ 1345,\ 3456,\ 3457,\ 3458,\ 0346,\ 2346\]
+with the colours $0,\dots,5$ such that adjacent blocks have different colours. In every solution of $G$ one can choose for each of the seven blocks a colour that it has there, and the choice is such a colouring.
+\end{lemma}
+\begin{proof}
+The first five blocks belong to the star of 345, whose other two blocks are $2345\in\Ss$ and $3459\in\Rs$. The last two belong to the star of 346, which contains $3467\in\Ss$ and $1346\in\Rs$. So each of the seven is adjacent to a block of colour 6 and to one of colour 7, and by (F1) and (F6) it has a colour among $0,\dots,5$ and none of the others. Adjacent blocks have no colour in common, so any choice will do. That proves the second statement.
+
+The first five blocks are pairwise adjacent, which gives $6\cdot5\cdot4\cdot3\cdot2=720$ possibilities. The block 0346 is adjacent to 0345 and 3456 and to no other of the five: 4 possibilities. The block 2346 is adjacent to 3456 and 0346, which have different colours, and to no other: again 4. Finally $720\cdot4\cdot4=11{,}520$.
+\end{proof}
+
+For each of these $11{,}520$ ways we add to $G$ the seven colours as further clauses. All $11{,}520$ formulas are unsatisfiable. So no proper colouring with eight colours has two SQS among its classes, and no case is left. Eight colours are not enough.
+
+\section{Nine colours are enough}\label{sec:nine}
+
+For completeness we print a colouring with nine colours. It is the one whose class sizes are listed by Brouwer and Etzion~\cite{BE}, and before that in~\cite{Bpre}; the colouring itself is on Brouwer's web page~\cite{files}. The digits are the colours of the 210 blocks in colexicographic order, that is, sorted by the largest point, then by the second largest and so on: 0123, 0124, 0134, 0234, 1234, 0125, and so forth.
+\begin{quote}\small\ttfamily\noindent
+6327881427 2134554136 4751223465 8136748215 1663436556\\
+3427118237 5243878125 1354462173 6732915846 7288273514\\
+4153223745 6815214283 5341762735 1844614178 3665323612\\
+8472535621 4653128372 5214784576 1354661223 7832841143\\
+5677813452    
+\end{quote}
+The classes have $30,30,30,28,26,23,22,20$ and $1$ blocks. The last class is a single block, so without this block eight colours suffice, as noted in~\cite{BE,Bpre}. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{The computer part}\label{sec:programs}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+formulas & number & variables & clauses & used in\\
+\midrule
+(A) & 1 & 6,480 & 30,034 & Proposition~\ref{prop:facts}\\
+(B) & 2 & 6,509; 6,567 & 27,630; 27,857 & Proposition~\ref{prop:facts}\\
+(C) & 2 & 6,062; 6,271 & 26,058; 26,891 & Proposition~\ref{prop:facts}\\
+(D) & 1 & 5,853 & 478,826 & Proposition~\ref{prop:facts}\\
+(E) & 1 & 4,834 & 131,582 & Proposition~\ref{prop:facts}\\
+two classes of 27 & 540 & 39,858 & 109,877 & Section~\ref{sec:II}\\
+SQS and 26 & 93 & 38,604 & 107,377 & Section~\ref{sec:I}\\
+SQS and 27 & 23 & 39,858 & 109,880 & Section~\ref{sec:I}\\
+SQS and 28 & 1 & 41,112 & 112,383 & Section~\ref{sec:I}\\
+two SQS, seven blocks coloured & 11,520 & 6,000 & 41,082 & Section~\ref{sec:cubes}\\
+\midrule
+together & 12,184\\
+\bottomrule
+\end{tabular}
+\caption{The formulas of the proof. Each must be unsatisfiable, and each is.}
+\label{tab:formulas}
+\end{table}
+
+\paragraph{The refutations.} Table~\ref{tab:formulas} lists the formulas. Each was refuted twice by the solver CaDiCaL~\cite{cadical}, in two versions, and both times the solver wrote a proof that a separate program accepted. In the first run the proofs were converted by DRAT-trim~\cite{drat} and then accepted by \texttt{cake\_lpr}~\cite{cake}, a checker whose correctness has itself a machine-checked proof; we have not examined whether the program we used was built from the verified source. The proof files of that run are not public. In the second run every formula was written anew, and the new proofs were accepted by a checker of about 100 lines made for this purpose. That small checker is not a verified program; for a sample of 42 formulas, among them all seven of Proposition~\ref{prop:facts}, \texttt{cake\_lpr} and a third checker accepted the new proofs as well; of this test we kept no log. The second run took 36 processor hours. Its proofs amount to 0.6 terabytes. They were not kept, but anyone can produce them again.
+
+\paragraph{The formulas themselves.} A refutation helps only if the formula says what it should. Three programs write the formulas. The second was made from the description that accompanies the first, so an error in that description would be in both. The third was made from the statement of the conditions in words, together with the rules for numbering the variables. All three produce the same $12{,}184$ files, byte for byte. The second and the third are in the repository. The lists and orbits in Sections~\ref{sec:facts} to~\ref{sec:cubes} were computed by two separate programs, one of which runs through all $10!$ permutations of the points. The programs were tested with errors planted on purpose in lists, formulas and proofs.
+
+\paragraph{What has to be trusted.} The argument in this paper; one of the programs that write the formulas; one that computes the lists; one proof checker; and, unless one repeats a run, our record that all proofs were accepted. The solver need not be trusted. The programs, the lists, the exact format of the formulas and a table with the checksums of all formulas and proofs, together with the versions of the solver and the checkers, are at \url{https://github.com/SeverinVisionary/eight-colours}.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+{\raggedright
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1.5pt}
+\bibitem{cadical} A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (CAV 2024), Lecture Notes in Computer Science, Springer, 2024, 133--152.
+\bibitem{Bpre} A. E. Brouwer, \emph{Some new constant weight codes}, preprint, 11 November 2009, \url{https://aeb.win.tue.nl/preprints/cw4.pdf}.
+\bibitem{files} A. E. Brouwer, \emph{Partitions into constant weight codes}, files \texttt{part10.4/d.pk}, \texttt{part11.5/e.pk} and \texttt{part12.6/j.pk}, \url{https://aeb.win.tue.nl/codes/partitions/}.
+\bibitem{BE} A. E. Brouwer and T. Etzion, \emph{Some new distance-4 constant weight codes}, Adv. Math. Commun. \textbf{5} (2011), 417--424.
+\bibitem{KM} E. S. Kramer and D. M. Mesner, \emph{Intersections among Steiner systems}, J. Combin. Theory Ser.~A \textbf{16} (1974), 273--285.
+\bibitem{Sinz} C. Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality constraints}, in: Principles and Practice of Constraint Programming (CP 2005), Lecture Notes in Computer Science, Springer, 2005, 827--831.
+\bibitem{cake} Y. K. Tan, M. J. H. Heule and M. O. Myreen, \emph{cake\_lpr: Verified propagation redundancy checking in CakeML}, in: Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in Computer Science, Springer, 2021, 223--241.
+\bibitem{drat} N. Wetzler, M. J. H. Heule and W. A. Hunt, Jr., \emph{DRAT-trim: Efficient checking and trimming using expressive clausal proofs}, in: Theory and Applications of Satisfiability Testing (SAT 2014), Lecture Notes in Computer Science, Springer, 2014, 422--429.
+\end{thebibliography}}
+
+\end{document}

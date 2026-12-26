@@ -1,0 +1,1 @@
+{"schema":"erdos835-cnf-spec/1","kind":"packing","n":10,"w":4,"adjacency":"|B cap C| = 3","blocks":"all","groups":[{"type":"packing"},{"type":"exactly","bound":30},{"type":"blocking","file":"../lists/sqs_all.txt","sha256":"93567e8668f21fd5643bbd4c9c00aa0b9f0915ed1d6c742a8c339dcebb4d895c"}],"derivation":{"role":"SQS(10) exhaustion: a 30-packing outside the 2520 listed"}}

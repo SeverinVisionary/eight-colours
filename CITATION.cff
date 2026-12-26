@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Eight Colours Are Not Enough: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  The Johnson graph J(10,4) has chromatic number 9. The same holds for J(11,5) and J(12,6). The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - Johnson graph
+  - chromatic number
+  - constant weight codes
+  - SAT solving
+license:
+  - CC-BY-4.0
+  - MIT

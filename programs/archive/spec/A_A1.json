@@ -1,0 +1,1 @@
+{"schema":"erdos835-cnf-spec/1","kind":"packing","n":10,"w":4,"adjacency":"|B cap C| = 3","blocks":"all","groups":[{"type":"packing"},{"type":"exactly","bound":27},{"type":"maximality"},{"type":"unit","blocks":[[0,1,2,4]],"sign":1}],"derivation":{"role":"A1 control: maximal 27-packing through (0,1,2,4) exists; expected SAT"}}
