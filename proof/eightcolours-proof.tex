@@ -61,7 +61,7 @@ $\chi(J(11,5))=\chi(J(12,6))=9$.
 
 The points are $0,1,\dots,9$. A \emph{block} is a set of four points, a \emph{triple} a set of three; there are 210 blocks and 120 triples, and we write 0123 for $\{0,1,2,3\}$. Two blocks are \emph{adjacent} when they share exactly three points. A \emph{packing} is a set of pairwise non-adjacent blocks, so the classes of a proper colouring are packings. A packing \emph{covers} the triples contained in its blocks, and its \emph{leave} is the set of the triples it does not cover. A block outside a packing $P$ is \emph{addable} to $P$ if $P$ stays a packing when the block is added, and $P$ is \emph{maximal} if no block is addable.
 
-The \emph{star} of a triple $T$ is the set of the seven blocks that contain $T$. They share $T$ and so are pairwise adjacent. A permutation of the points acts on blocks, packings and colourings and preserves all these notions. We call what it makes of a packing an \emph{image} of the packing, and write $\Aut(P)$ for the group of permutations that map $P$ to itself. A colouring with eight colours may leave a colour unused.
+The \emph{star} of a triple $T$ is the set of the seven blocks that contain $T$. They share $T$ and so are pairwise adjacent. A permutation of the points acts on blocks, packings and colourings and preserves all these notions. Two packings are \emph{isomorphic} if a permutation maps one to the other; the packings isomorphic to $P$ are the \emph{images} of $P$. We write $\Aut(P)$ for the group of permutations that map $P$ to itself. A colouring with eight colours may leave a colour unused.
 
 \begin{lemma}\label{lem:size}
 A packing $P$ covers exactly $4|P|$ triples. Hence $|P|\le30$, and if $|P|=30$, every triple lies in exactly one block of $P$.
@@ -123,15 +123,15 @@ $S$ is an SQS and $\MM$ is a maximal packing.
 
 \begin{proposition}[computer]\label{prop:facts}
 \begin{enumerate}
-\item[\textup{(A)}] Every SQS is an image of $S$. There are $2520$ of them, and $|\Aut(S)|=1440$.
+\item[\textup{(A)}] Every SQS is isomorphic to $S$. There are $2520$ of them, and $|\Aut(S)|=1440$.
 \item[\textup{(B)}] Two SQS never have exactly one or exactly three blocks in common.
 \item[\textup{(C)}] No maximal packing has $28$ or $29$ blocks.
-\item[\textup{(D)}] Every maximal packing with $27$ blocks is an image of $\MM$.
+\item[\textup{(D)}] Every maximal packing with $27$ blocks is isomorphic to $\MM$.
 \item[\textup{(E)}] There is a list of $93$ packings with the following property. Let $P$ be a packing with $26$ blocks, none of them in $S$, such that every block addable to $P$ is in $S$. Then $P$ is an image of a packing on the list under a permutation in $\Aut(S)$.
 \end{enumerate}
 \end{proposition}
 
-Each statement is turned into a formula that says that there is an exception. It has one variable $x_B$ for each block $B$, with the meaning ``$B\in P$''. Clauses say that adjacent blocks are not both in $P$ and that $P$ has the size in question. Maximality means that each block is in $P$ or adjacent to a block of $P$. To exclude a known packing $Q$ one adds the clause ``some block of $Q$ is not in $P$''. For (A) the $2520$ images of $S$ are excluded, for (D) the $453{,}600$ images of $\MM$, and for (E) the $111{,}060$ images of the 93 packings under $\Aut(S)$; in (D) we may also assume $0124\in P$, because some permutation moves a block of $P$ there. In (E) only the $180$ blocks outside $S$ get variables, and only for them is it required that they are not addable. For (B) one of the two systems may be taken to be $S$, by~(A). Statements (A) and (B) were also obtained without formulas, by an exhaustive listing. The first is classical, and the second is usually credited to Kramer and Mesner~\cite{KM}, whose paper was not accessible to us. We include both so that the proof does not depend on other sources.
+Each statement is turned into a formula that says that there is an exception. It has one variable $x_B$ for each block $B$, with the meaning ``$B\in P$''. Clauses say that adjacent blocks are not both in $P$ and that $P$ has the size in question. Maximality means that each block is in $P$ or adjacent to a block of $P$. To exclude a known packing $Q$ one adds the clause ``some block of $Q$ is not in $P$''. For (A) the $2520$ images of $S$ are excluded, for (D) the $453{,}600$ images of $\MM$, and for (E) the $111{,}060$ images of the 93 packings under $\Aut(S)$; in (D) we may also assume $0124\in P$, because some permutation moves a block of $P$ there. In (E) only the $180$ blocks outside $S$ get variables, and only for them is it required that they are not addable. For (B) one of the two systems may be taken to be $S$, by~(A). Statements (A) and (B) were also obtained without formulas, by an exhaustive enumeration. The first is classical, and the second is usually credited to Kramer and Mesner~\cite{KM}, whose paper was not accessible to us. We include both so that the proof does not depend on other sources.
 
 \section{A formula for the rest of a colouring}\label{sec:formula}
 
@@ -145,7 +145,7 @@ Let $A$ and $B$ be packings without a common block that both cover the triple 01
 \item[(F6)] The blocks of $A$ have colour 7 and the blocks of $B$ have colour 6.
 \item[(F7)] The five blocks of the star of 012 that are neither in $A$ nor in $B$ have the colours $0,1,2,3,4$ in lexicographic order.
 \end{enumerate}
-We write $F(A,B)$ for the formula without (F5). By Lemmas~\ref{lem:miss} and~\ref{lem:parity}, (F3) and (F4) hold for every colouring; they are there to help the solver. ``Exactly one'', ``at most $u$'' and ``even'' are expressed with further variables $r(i,j)$ that count from left to right, as in~\cite{Sinz}, or keep track of the parity. For the proof only one direction matters: whenever the condition holds, the further variables have suitable values. This is so, because $r(i,j)$ can be given the value of ``at least $j$ of the first $i$ statements are true'', and with these values every clause of the counter is a true statement about counting. The same goes for the parity, and for the sizes in the formulas of Section~\ref{sec:facts}, where ``exactly'' needs some further clauses of the same kind. All clauses are written out in the repository named in Section~\ref{sec:programs}.
+We write $F(A,B)$ for the formula without (F5). By Lemmas~\ref{lem:miss} and~\ref{lem:parity}, (F3) and (F4) hold for every colouring; they are there to help the solver. ``Exactly one'', ``at most $u$'' and ``even'' are expressed with auxiliary variables: the $r(i,j)$ of a sequential counter, as in~\cite{Sinz}, or variables that keep track of the parity. For the proof only one direction matters: whenever the condition holds, the auxiliary variables have suitable values. This is so, because $r(i,j)$ can be given the value of ``at least $j$ of the first $i$ statements are true'', and with these values every clause of the counter is a true statement about counting. The same goes for the parity, and for the sizes in the formulas of Section~\ref{sec:facts}, where ``exactly'' needs some further clauses of the same kind. All clauses are written out in the repository named in Section~\ref{sec:programs}.
 
 \begin{lemma}\label{lem:formula}
 Let $A$ and $B$ be two classes of a proper colouring with eight colours that both cover some triple $T_0$, and let the other six classes have at most $u$ blocks. If $\rho$ is a permutation of the points that maps $T_0$ to $012$, then $F(\rho A,\rho B,u)$ is satisfiable.
@@ -154,13 +154,15 @@ Let $A$ and $B$ be two classes of a proper colouring with eight colours that bot
 Apply $\rho$ to the colouring, and give $\rho A$ the colour 7 and $\rho B$ the colour 6. The star of 012 has exactly one block in $\rho A$, because $\rho A$ covers 012 and blocks of a star are adjacent. The same is true for $\rho B$. The other five blocks of the star have five different colours among $0,\dots,5$. Rename these six colours so that the five blocks get $0,1,2,3,4$ in lexicographic order. Nothing else is affected, since the bound $u$ is the same for all six. Now read off the values of all $c(q,i)$ and $m(T,i)$. Without a bound on the sizes the same argument gives a solution of $F(\rho A,\rho B)$.
 \end{proof}
 
+For each pair $A,B$ used below, $\rho$ is one fixed permutation that maps a triple covered by both to 012.
+
 \section{The case that no class has 30 blocks}\label{sec:II}
 
 By Lemma~\ref{lem:largest} a largest class of our colouring is maximal and has at least 27 blocks. By Lemma~\ref{lem:size} and statement~(C) it has 27 or 30. In this section let 27 be the largest size.
 
-Since $27+7\cdot26=209<210$, at least two classes have 27 blocks. Both are maximal, so both are images of $\MM$ by (D). By Lemma~\ref{lem:miss} their leaves are disjoint. We may assume that the first one is $\MM$ itself. The second is then an image of $\MM$ that has neither a block nor a triple of the leave in common with $\MM$. There are $8080$ such images. We regard two such images $C$ and $D$ as equivalent if some permutation maps the pair $\{\MM,C\}$ to the pair $\{\MM,D\}$; it may map $C$ to $\MM$. There are $540$ classes. This is an enumeration by computer.
+Since $27+7\cdot26=209<210$, at least two classes have 27 blocks. Both are maximal, so both are isomorphic to $\MM$ by (D). By Lemma~\ref{lem:miss} their leaves are disjoint. We may assume that the first one is $\MM$ itself. The second is then an image of $\MM$ that has neither a block nor a triple of the leave in common with $\MM$. There are $8080$ such images. We regard two such images $C$ and $D$ as equivalent if some permutation maps the pair $\{\MM,C\}$ to the pair $\{\MM,D\}$; it may map $C$ to $\MM$. There are $540$ classes. This is an enumeration by computer.
 
-Each of the two classes covers 108 of the 120 triples, so there is a triple covered by both. By Lemma~\ref{lem:formula} one of $540$ formulas $F(\rho\MM,\rho C,27)$ is satisfiable, where $C$ runs through one image from each class and $\rho$ is, for each of them, a fixed permutation that maps a triple covered by both to 012. All $540$ are unsatisfiable. So this case is impossible.
+Each of the two classes covers 108 of the 120 triples, so there is a triple covered by both. By Lemma~\ref{lem:formula} one of $540$ formulas $F(\rho\MM,\rho C,27)$ is satisfiable, where $C$ runs through one image from each class. All $540$ are unsatisfiable. So this case is impossible.
 
 \section{The case that some class has 30 blocks}\label{sec:I}
 
@@ -196,14 +198,14 @@ Up to a permutation in $\Aut(S)$, the class $P$ is one of the following:
 
 \emph{Size 28.} Again $P$ is not maximal, and $P=S'\setminus S$ with $|S\cap S'|=2$. There are 720 such sets, and $\Aut(S)$ permutes them transitively.
 
-\emph{Size 27.} If $P$ is not maximal, there is an SQS that shares exactly three blocks with $S$, which contradicts (B). So $P$ is maximal and an image of $\MM$ by (D). Exactly $24{,}480$ images of $\MM$ have no block in $S$, and they form 23 orbits under $\Aut(S)$.
+\emph{Size 27.} If $P$ is not maximal, there is an SQS that shares exactly three blocks with $S$, which contradicts (B). So $P$ is maximal and isomorphic to $\MM$ by (D). Exactly $24{,}480$ images of $\MM$ have no block in $S$, and they form 23 orbits under $\Aut(S)$.
 
 \emph{Size 26.} By Lemma~\ref{lem:addable}, $P$ satisfies the hypothesis of (E).
 
 The numbers in this proof come from an enumeration by computer.
 \end{proof}
 
-Apply the permutation of Proposition~\ref{prop:second} to the colouring. Then $S$ is still a class and $P$ is on the list. All other classes have at most $s$ blocks, and $S$ covers every triple. So by Lemma~\ref{lem:formula} the formula $F(\rho S,\rho P,s)$ is satisfiable, where $\rho$ is a permutation, fixed for each $P$ on the list, that maps a triple covered by $P$ to 012. In the cases (ii), (iii) and (iv) these are $1+23+93=117$ formulas. All are unsatisfiable. What remains is case~(i).
+Apply the permutation of Proposition~\ref{prop:second} to the colouring. Then $S$ is still a class and $P$ is on the list. All other classes have at most $s$ blocks, and $S$ covers every triple. So by Lemma~\ref{lem:formula} the formula $F(\rho S,\rho P,s)$ is satisfiable. In the cases (ii), (iii) and (iv) these are $1+23+93=117$ formulas. All are unsatisfiable. What remains is case~(i).
 
 \section{Two disjoint Steiner systems}\label{sec:cubes}
 
@@ -269,7 +271,7 @@ together & 12,184\\
 \label{tab:formulas}
 \end{table}
 
-\paragraph{The refutations.} Table~\ref{tab:formulas} lists the formulas. Each was refuted twice by the solver CaDiCaL~\cite{cadical}, in two versions, and both times the solver wrote a proof that a separate program accepted. In the first run the proofs were converted by DRAT-trim~\cite{drat} and then accepted by \texttt{cake\_lpr}~\cite{cake}, a checker whose correctness has itself a machine-checked proof; we have not examined whether the program we used was built from the verified source. The proof files of that run are not public. In the second run every formula was written anew, and the new proofs were accepted by a checker of about 100 lines made for this purpose. That small checker is not a verified program; for a sample of 42 formulas, among them all seven of Proposition~\ref{prop:facts}, \texttt{cake\_lpr} and a third checker accepted the new proofs as well; of this test we kept no log. The second run took 36 processor hours. Its proofs amount to 0.6 terabytes. They were not kept, but anyone can produce them again.
+\paragraph{The refutations.} Table~\ref{tab:formulas} lists the formulas. Each was refuted twice by the solver CaDiCaL~\cite{cadical}, in two versions, and both times the solver wrote a proof that a separate program accepted. In the first run the proofs were converted by DRAT-trim~\cite{drat} and then accepted by \texttt{cake\_lpr}~\cite{cake}, a checker whose correctness has itself a machine-checked proof; we have not examined whether the program we used was built from the verified source. The proof files of that run are not public. In the second run every formula was written anew, and the new proofs were accepted by a checker of about 100 lines made for this purpose. That small checker is not a verified program; for a sample of 42 formulas, among them all seven of Proposition~\ref{prop:facts}, \texttt{cake\_lpr} and a third checker accepted the new proofs as well; of this test we kept no log. The second run took 36 CPU hours. Its proofs amount to 0.6 terabytes. They were not kept, but anyone can produce them again.
 
 \paragraph{The formulas themselves.} A refutation helps only if the formula says what it should. Three programs write the formulas. The second was made from the description that accompanies the first, so an error in that description would be in both. The third was made from the statement of the conditions in words, together with the rules for numbering the variables. All three produce the same $12{,}184$ files, byte for byte. The second and the third are in the repository. The lists and orbits in Sections~\ref{sec:facts} to~\ref{sec:cubes} were computed by two separate programs, one of which runs through all $10!$ permutations of the points. The programs were tested with errors planted on purpose in lists, formulas and proofs.
 
